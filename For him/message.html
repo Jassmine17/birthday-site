@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Letter to You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #001f3f, #003366);
+      color: white;
+      font-family: Georgia, serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: rgba(0, 51, 102, 0.8);
+      padding: 20px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 { margin: 0; font-size: 2em; }
+
+    main {
+      flex: 1;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin: 20px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    a {
+      color: #66b2ff;
+      text-decoration: none;
+      font-size: 1.1em;
+      display: inline-block;
+      margin: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer {
+      background-color: rgba(0, 51, 102, 0.8);
+      text-align: center;
+      color: #aaccee;
+      font-size: 0.9em;
+      padding: 15px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      color: rgba(255,255,255,0.3);
+      font-size: 18px;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6em; }
+      p { font-size: 1em; }
+      a { font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts"></div>
+
+  <header>
+    <h1>My Letter to You 💙</h1>
+  </header>
+
+  <main>
+    <p>Happy birthday, my love. I’ve written and erased so many words trying to say what you mean to me. None of them ever feel enough, but I’ll try anyway.</p>
+
+    <p>Since you came into my life, everything feels lighter — even the ordinary moments glow differently. You make me laugh when I want to cry, you listen even when I ramble, and you see the best parts of me even when I forget they’re there.</p>
+
+    <p>There’s something about you that feels like home. When I hold your hand, the world slows down. When you smile, I swear even the stars get jealous. You’ve become my calm, my safe place, and my favorite reason to wake up and keep trying.</p>
+
+    <p>On your birthday, I want you to know how deeply loved you are — not just today, but every single day that comes after. You deserve every good thing in the world, and I hope I can give you at least a small piece of that happiness back.</p>
+
+    <p>If tears fall while you read this, let them. Because every word here is real, and it’s yours. Thank you for being you — for choosing me, for staying, for making life beautiful.</p>
+
+    <p style="margin-top:40px; font-weight:bold; font-size:18px; text-align:right;">— Always yours 💙</p>
+
+    <div style="text-align:center; margin-top:30px;">
+      <a href="index.html">🏠 Back to Home</a><br>
+      <a href="gallery.html">📸 View Gallery</a>
+    </div>
+  </main>
+
+  <footer>
+    Made from my heart to yours 💙
+  </footer>
+
+  <script>
+    const heartsContainer = document.querySelector('.hearts');
+    for(let i=0; i<25; i++){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random()*4 + 's';
+      heart.innerHTML = '💙';
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
